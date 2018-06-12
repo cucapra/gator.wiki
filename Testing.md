@@ -10,13 +10,13 @@ Test on one file:
 
 ## Unit Testing
 
-Parsing:
+Parser:
 
 `cd src`
 
 `./parser_driver.byte <filename>`
 
-Type checking:
+Type Checker:
 
 `cd src`
 
