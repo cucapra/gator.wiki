@@ -8,7 +8,7 @@ Test on one file:
 
 `./src/filetest.sh <filename>`
 
-##### Unit Testing
+## Unit Testing
 
 Parsing:
 
