@@ -13,9 +13,11 @@ Test on one file:
 Parsing:
 
 `cd src`
-`./parser_driver.byte <filename>'
+
+`./parser_driver.byte <filename>`
 
 Type checking:
 
 `cd src`
+
 `./debug_check.sh <filename>`
