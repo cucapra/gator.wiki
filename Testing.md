@@ -2,7 +2,7 @@ Here are some notes for testing -
 
 Run entire test suite:
 
-`./src/test.sh`
+`./test/test.sh`
 
 Test on one file:
 
