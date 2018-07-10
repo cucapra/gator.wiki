@@ -8,9 +8,10 @@ In no particular order:
 
 4. Correct/verify the whole transpose thing with column vectors.  In particular, it would seem that `vec3->vec2` is a `mat2x3` with `m:mat2x3*v:vec3=v':vec2`
 
-5. Introduction of a Bottom vector -- making the poset of vector tags a lattice.  There are a few solutions to the problem of ordering vectors and the related ordering of matrices which act on these vectors.  A brief summary of the solutions we have attempted include:
-  a.  Introducing `Top_n` and `Top_[nxm]` types which are separate from `Vec_n` and `Mat_[nxm]` types so as to allow dimensions to work as types while still restricting tag calculations to remain as tags.  Literals would need to be tagged when entering the tag typing system and are otherwise part of the 'regular' typing system.
-  b.  Having `Vec_n` be the top type for tags and requiring explicit downcasting during literal declaration (i.e. `[1., 2., 3.]:color`).  Matrix operations would produce the top Matnxm when otherwise failing, which matches on dimension only but gives no other information.
-  c.  Having `Vec_n` be the top type for tags but introducing a bottom type for literals (i.e. `[1.,2.,3.]` has type `Bottom_n`), which makes the vector types into a lattice.  Matrices thus have the bottom type `Vec_n->Bottom_n` at declaration time and have the top type `Bottom_n->Top_m` for appropriate dimension.
+5. Introduction of a Bottom vector -- making the poset of vector tags a lattice.  There are a few solutions to the problem of ordering vectors and the related ordering of matrices which act on these vectors.  A brief summary of the solutions we have attempted include the following.  We are currently using approach (c), which seems to give a reasonable balance of usability and strictness.  The semantics of this approach still need to be added to the semantics document.
 
-We are currently using approach (c), which seems to give a reasonable balance of usability and strictness.  The semantics of this approach still need to be added to the semantics document.
+  a.  Introducing `Top_n` and `Top_[nxm]` types which are separate from `Vec_n` and `Mat_[nxm]` types so as to allow dimensions to work as types while still restricting tag calculations to remain as tags.  Literals would need to be tagged when entering the tag typing system and are otherwise part of the 'regular' typing system.
+
+  b.  Having `Vec_n` be the top type for tags and requiring explicit downcasting during literal declaration (i.e. `[1., 2., 3.]:color`).  Matrix operations would produce the top Matnxm when otherwise failing, which matches on dimension only but gives no other information.
+
+  c.  Having `Vec_n` be the top type for tags but introducing a bottom type for literals (i.e. `[1.,2.,3.]` has type `Bottom_n`), which makes the vector types into a lattice.  Matrices thus have the bottom type `Vec_n->Bottom_n` at declaration time and have the top type `Bottom_n->Top_m` for appropriate dimension.
