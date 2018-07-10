@@ -15,3 +15,5 @@ In no particular order:
 * Having `Vec_n` be the top type for tags and requiring explicit downcasting during literal declaration (i.e. `[1., 2., 3.]:color`).  Matrix operations would produce the top Matnxm when otherwise failing, which matches on dimension only but gives no other information.
 
 * Having `Vec_n` be the top type for tags but introducing a bottom type for literals (i.e. `[1.,2.,3.]` has type `Bottom_n`), which makes the vector types into a lattice.  Matrices thus have the bottom type `Vec_n->Bottom_n` at declaration time and have the top type `Bottom_n->Top_m` for appropriate dimension.
+
+6. It turns out that direction vectors should not be affected by translations, which means practically that they are initialized with a `w=0.0` in homogeneous coordinates.  How does this change the type system?  How do we want to handle direction vectors (I guess?) and do we want to manage some sort of type-checking on dimension constructions?
