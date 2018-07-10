@@ -8,7 +8,7 @@ In no particular order:
 
 4. Correct/verify the whole transpose thing with column vectors.  In particular, it would seem that `vec3->vec2` is a `mat2x3` with `m:mat2x3*v:vec3=v':vec2`
 
-5. Introduction of a Bottom vector -- making the poset of vector tags a lattice.  There are a few solutions to the problem of ordering vectors and the related ordering of matrices which act on these vectors.  A brief summary of the solutions we have attempted include the following.  We are currently using approach (c), which seems to give a reasonable balance of usability and strictness.  The semantics of this approach still need to be added to the semantics document.
+5. Introduction of a Bottom vector -- making the poset of vector tags a lattice.  There are a few solutions to the problem of ordering vectors and the related ordering of matrices which act on these vectors.  A brief summary of the solutions we have attempted include the following.  We are currently using the third approach, which seems to give a reasonable balance of usability and strictness.  The semantics of this approach still need to be added to the semantics document.
   
 * Introducing `Top_n` and `Top_[nxm]` types which are separate from `Vec_n` and `Mat_[nxm]` types so as to allow dimensions to work as types while still restricting tag calculations to remain as tags.  Literals would need to be tagged when entering the tag typing system and are otherwise part of the 'regular' typing system.
 
