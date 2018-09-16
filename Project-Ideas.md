@@ -10,10 +10,10 @@ More theoretical stuff:
 
 More hacky stuff:
 
-3. Getting linguine to work with a game engine like unreal or unity
+4. Getting linguine to work with a game engine like unreal or unity
 
-4. Adding linguine targets like Vulkan (could be merged with above?)
+5. Adding linguine targets like Vulkan (could be merged with above?)
 
-5. Providing low-level exposure to linguine; stuff like memory models / hardware targetting.  At a higher level, this would be to provide efficiency and scalability to linguine code
+6. Providing low-level exposure to linguine; stuff like memory models / hardware targetting.  At a higher level, this would be to provide efficiency and scalability to linguine code
 
-6. Graphical representations of spaces in linguine along with matrix transitions between those spaces; using linguine as an educational tool?
+7. Graphical representations of spaces in linguine along with matrix transitions between those spaces; using linguine as an educational tool?
