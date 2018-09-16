@@ -6,6 +6,8 @@ More theoretical stuff:
 
 2. Defining mathematical formalisms for the linguine type system -- how does it actually interact with algebra?
 
+3. Working out examples/studies from other GPU uses, such as ML
+
 More hacky stuff:
 
 3. Getting linguine to work with a game engine like unreal or unity
