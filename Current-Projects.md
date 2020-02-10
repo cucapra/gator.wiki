@@ -23,7 +23,7 @@ Related to a tutorial; we would like to be able to experiment with whether or no
 
 4. `***` Game Engine in Gator (active-ish)
 
-The (Gator-game project)[https://github.com/cucapra/gator-game] needs to be revived a bit -- the initial engine exists, but requires some fixing, and examples need to be pulled together properly.  The goal here is to show that Gator can be used for large-scale programs and to help discover real issues with our compiler.
+The [Gator-game project](https://github.com/cucapra/gator-game) needs to be revived a bit -- the initial engine exists, but requires some fixing, and examples need to be pulled together properly.  The goal here is to show that Gator can be used for large-scale programs and to help discover real issues with our compiler.
 
 5. `***` Scientific Computing with Gator (inactive)
 
