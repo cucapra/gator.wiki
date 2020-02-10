@@ -63,4 +63,4 @@ A project in-development to help reason about whether or not data is updated pro
 
 4. `****` Pipeline Language Design (active)
 
-How can we design a language (maybe Gator?) to reason properly about types and values through a pipeline?  There have been a few attempts (e.g. (Braid)[https://capra.cs.cornell.edu/braid/] and sorta (Spire)[http://graphics.cs.cmu.edu/projects/spire/]), but I'm not satisfied with using these for graphics programming for various reasons.
+How can we design a language (maybe Gator?) to reason properly about types and values through a pipeline?  There have been a few attempts (e.g. [Braid](https://capra.cs.cornell.edu/braid/) and sorta [Spire](http://graphics.cs.cmu.edu/projects/spire/)), but I'm not satisfied with using these for graphics programming for various reasons.
