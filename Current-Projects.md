@@ -5,7 +5,7 @@ Projects are divided into approximate areas of work.  Within each area, I've _ro
 * `*`    Good starter project; can make useful progress with little background or huge amounts of effort
 * `**`   Reasonable project for a semester or less; you need some background and will take time, but shouldn't be insane.
 * `***`  Tougher project for at least a semester of work; I expect substantial learning and time will be needed to make real progress.
-* `****` Paper-worthy project; I currently believe that this project is a paper by itself, requiring lots of motivation.
+* `****` Paper-worthy project; I currently believe that this project has the potential to be a paper by itself, requiring lots of motivation.
 
 ## Application-y
 
