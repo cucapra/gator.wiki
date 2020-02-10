@@ -21,7 +21,11 @@ Gator is hard to learn; users both need to get a sense for graphics programming 
 
 Related to a tutorial; we would like to be able to experiment with whether or not Gator is actually helpful for expressing graphics programs and preventing common bugs.  Designing a website for this seems like the best approach and would be very cool to work on.  I'm working somewhat on this, but marking it as inactive since it's not my main focus.
 
-4. `***` Scientific Computing with Gator (inactive)
+4. `***` Game Engine in Gator (active-ish)
+
+The (Gator-game project)[https://github.com/cucapra/gator-game] needs to be revived a bit -- the initial engine exists, but requires some fixing, and examples need to be pulled together properly.  The goal here is to show that Gator can be used for large-scale programs and to help discover real issues with our compiler.
+
+5. `***` Scientific Computing with Gator (inactive)
 
 I'm interested in exploring applications of Gator to scientific computing libraries and calculations.  The main goal of this project right now would be to find real examples and how they can be encoded with Gator's types.
 
@@ -45,14 +49,18 @@ We currently make no effort to optimize `in` expressions, either with redundant 
 
 ## Theory-y
 
-1. `***` Gator Types in other Languages (inactive)
+1. `****` Path Independence (active)
 
-Can we write Gator-style geometry types nicely in other languages?  Targets of interest include Haskell (almost certainly), C++ (template hacking is weird, so yes?), and Java/TypeScript (...maybe?  Seems hard).
+How are we sure that our choice for path with `in` expressions is correct?  Would another produce different results?  We need to show that these paths are independent to be sure, which turns out to be a _hard_ problem.
 
-2. `****` Reactive Programming Verification (active)
+2. `***` Gator Types in other Languages (inactive)
+
+Can we write Gator-style geometry types _nicely_ in other languages?  Targets of interest include Haskell (almost certainly), C++ (template hacking is weird, so yes?), and Java/TypeScript (...maybe?  Seems hard).
+
+3. `****` Reactive Programming Verification (active)
 
 A project in-development to help reason about whether or not data is updated properly in looping or real-time code.  Ask me for details if interested.
 
-3. `****` Pipeline Language Design (active)
+4. `****` Pipeline Language Design (active)
 
 How can we design a language (maybe Gator?) to reason properly about types and values through a pipeline?  There have been a few attempts (e.g. (Braid)[https://capra.cs.cornell.edu/braid/] and sorta (Spire)[http://graphics.cs.cmu.edu/projects/spire/]), but I'm not satisfied with using these for graphics programming for various reasons.
