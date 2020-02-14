@@ -57,7 +57,7 @@ Gator conceptually supports types for physical properties, such as meters, secon
 
 How are we sure that our choice for path with `in` expressions is correct?  Would another produce different results?  We need to show that these paths are independent to be sure, which turns out to be a _hard_ problem.
 
-2. `**-***` Gator Types in other Languages (active)
+2. `**`-`***` Gator Types in other Languages (active)
 
 Can we write Gator-style geometry types _nicely_ in other languages?  Targets of interest include Haskell (almost certainly), C++ (template hacking is weird, so yes?), and Java/TypeScript (...maybe?  Seems hard).
 
