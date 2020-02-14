@@ -1,6 +1,6 @@
 To help with organization and visibility, this page gives a summary of potential and active projects around Gator.  These projects are a bit broader than just 'issues', and might involve other external repositories.  If you have questions about what each project means or if there's something I should be adding, let me (Checkmate50) know!
 
-Projects are divided into approximate areas of work.  Within each area, I've _roughly_ sorted projects by priority (higher is something I think is more short term urgent or important).  I've included a short summary of each and whether or not they are active (have someone currently assigned to work actively on each).  I've also included my guess for the complexity of a project, _very_ roughly based on the [Software Foundations](https://softwarefoundations.cis.upenn.edu/) problem difficulty ratings:
+Projects are divided into approximate areas of work.  Within each area, I've _roughly_ sorted projects by priority (higher is something I think is more short term urgent or important).  I've included a short summary of each and whether or not they are active (have someone currently assigned to work actively on each) -- note that 'inactive' projects are usually those I'm looking to have someone join on!  I've also included my guess for the complexity of a project, _very_ roughly based on the [Software Foundations](https://softwarefoundations.cis.upenn.edu/) problem difficulty ratings:
 
 * `*`    Good starter project; can make useful progress with little background or huge amounts of effort
 * `**`   Reasonable project for a semester or less; you need some background and will take time, but shouldn't be insane.
@@ -57,7 +57,7 @@ Gator conceptually supports types for physical properties, such as meters, secon
 
 How are we sure that our choice for path with `in` expressions is correct?  Would another produce different results?  We need to show that these paths are independent to be sure, which turns out to be a _hard_ problem.
 
-2. `***` Gator Types in other Languages (inactive)
+2. `**-***` Gator Types in other Languages (active)
 
 Can we write Gator-style geometry types _nicely_ in other languages?  Targets of interest include Haskell (almost certainly), C++ (template hacking is weird, so yes?), and Java/TypeScript (...maybe?  Seems hard).
 
