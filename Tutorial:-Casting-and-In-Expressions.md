@@ -59,9 +59,9 @@ So what might a canonical argument look like?  Sometimes it is necessary to incl
 
 with frame(3) r:
 scheme cart3 : geometry {
- type point is float[3];
+ object point is float[3];
  with frame(3) r2:
- type transformation is float[3][3];
+ object transformation is float[3][3];
  ...
  with frame(3) r2:
  canon this<r2>.point *(canon this<r2>.transformation m, point p) {
