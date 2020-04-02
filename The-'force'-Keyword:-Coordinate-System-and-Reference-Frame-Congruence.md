@@ -6,19 +6,19 @@ We instruct Linguine to automate the unification of geometric objects using the 
 
 ```
 // This syntax is not final, just what I'll use for examples
-cartesian~point~world x;
-cartesian~vector~model y;
+cartesian<world>.point x;
+cartesian<model>.vector y;
 force {
-	cartesian~point~world z = x + y;
+	cartesian<world>.point z = x + y;
 }
 ``` 
 
 Normally, this code would fail when attempting to typecheck `x+y` -- you can't operate between two geometric objects in different reference frames.  With the `force` block, however, this code is actually replaced with the following type-correct code:
 
 ```
-cartesian~point~world x;
-cartesian~vector~model y;
-cartesian~point~world z = x + (y in world);
+cartesian<world>.point x;
+cartesian<model>.vector y;
+cartesian<world>.point z = x + (y in world);
 ```
 
 Automating space transformations cannot always be done safely or efficiently, however.  In this document, we will explore the requirements, results, and optimization restrictions of applying automatic space unification.
@@ -44,22 +44,22 @@ The foundation for this requirement is the notion that coordinate systems and re
 When the conditions defined in \ref{Force Requirements} are fulfilled, Linguine can begin inserting `in` expressions on operations recursively.  Types are unified starting with the outermost operation and working inward, with the goal of minimizing the number of space transformations.  Consider the following code snippet:
 
 ```
-cartesian~point~model pixel = ...;
-cartesian~vector~world offset = ...;
-spherical~rotation~world rotation = ...;
+cartesian<model>.point pixel = ...;
+cartesian<world>.vector offset = ...;
+spherical<world>.rotation rotation = ...;
 
 force {
-	cartesian~point~camera result = rotate(pixel + offset, rotation);
+	cartesian<view>.point result = rotate(pixel + offset, rotation);
 }
 ```
 
 To resolve this `force` block, Linguine needs to reduce the operation `cartesian~point~world result = rotate(pixel + offset, rotation);`.  In expressions are introduced and checked through the following steps:
 
 ```
-cartesian~point~camera result = ... ->
-cartesian~point~camera result = ... in cartesian~camera ->
-... = rotate(pixel + offset, rotation) in cartesian~camera ->
-... = rotate(pixel + offset, rotation in cartesian~world) in camera ->
+cartesian<view>.point result = ... ->
+cartesian<camera>.point result = ... in camera ->
+... = rotate(pixel + offset, rotation) in camera ->
+... = rotate(pixel + offset, rotation in world) in camera ->
 ... = rotate(pixel in world + offset, rotation in cartesian) in camera ->
 ```
 
@@ -74,6 +74,6 @@ NOTE: I'm on the fence if the above paragraph should be true.  It might be too c
 
 ## Optimizations
 
-Linguine will only attempt to 'pre-unify' types in cases where the target space has a definition for the given operation.  In the above example, if we chose not to provide a definition of `rotate` in cartesian coordinates, then Linguine would unify `pixel + offset` to spherical coordinates to make the `rotate` operation possible.  Linguine will not, however, attempt to reason about the optimal choice of space for an operation beyond minimizing the number of transformations.  This sort of 'space-choice' optimization can be required by the user by omitting definitions for operations in spaces that are suboptimal.
+Linguine will only attempt to 'pre-unify' types in cases where the target space has a definition for the given operation.  In the above example, if we chose not to provide a definition of `rotate` in cartesian coordinates, then Linguine would unify `pixel + offset` to spherical coordinates to make the `rotate` operation possible.  Linguine will not, however, attempt to reason about the optimal choice of space for an operation beyond minimizing the number of transformations.  This sort of 'space<choice>' optimization can be required by the user by omitting definitions for operations in spaces that are suboptimal.
 
 TODO: Finish this paragraph describing the repetition of spaces permitted over a total `force` block.
