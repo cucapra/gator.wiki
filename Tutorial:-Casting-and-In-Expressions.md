@@ -1,18 +1,16 @@
 ## Introduction
 
-While Linguine introduces tags to help manage vector spaces, manipulating data to move between these tags can still be tricky.  In this tutorial, we explore casting using `in` and `as` expressions, when to use these operations, and introduce some detailed rules about how they work.  A longer example of using these to write a lighting model using these operations can be found in `examples/auto_phong/fragment.lgl`.
+While Linguine introduces geometry types to help manage schemes and reference frames, manipulating data to move between these spaces can still be tricky.  In this tutorial, we explore casting using `in` and `as!` expressions, when to use these operations, and introduce some detailed rules about how they work.  A longer example of using these to write a lighting model using these operations can be found in `examples/auto_phong/fragment.lgl`.
 
-Casting operations simply take a variable of type `a` and make that data be type `b`.  In C/C++, one might write `a x = …; b y = (b) x;` and in JavaScript one might write `a x = …; b y = <b> x;`.  In Linguine, the above code would be written as `a x = …; b y = x as b;`. As with other languages, using an `as` expression to cast is a **bad** idea and should be avoided whenever possible!  
+Casting operations simply take a variable of type `a` and make that data be type `b`.  In C/C++, one might write `a x = …; b y = (b) x;` and in JavaScript one might write `a x = …; b y = <b> x;`.  In Linguine, the above code would be written as `a x = …; b y = x as! b;`. As with other languages, using an `as!` expression to cast is a **bad** idea and should be avoided whenever possible (hence the exclamation mark)!  
 
-Linguine's `in` expressions, on the other hand, actually send the data in a given variable to the correct vector space, and function the same as applying the operations yourself.  This means that `in` expressions are actually **safe** to use in regular code, and are immensely helpful when managing vector spaces and transformations.
+Linguine's `in` expressions, on the other hand, actually send the data in a given variable to the correct scheme and/or reference frame, and function the same as applying the operations yourself.  This means that `in` expressions are actually **safe** to use in regular code, and are immensely helpful when managing frames and transformations.
 
 ## In Expressions
 
-So how does Linguine know what operations it can use when transforming data using an `in` expression?  When writing code, it is possible to label matrices (linear operators) and functions as being _canonical_ transformations, allowing Linguine to store these operations for invocation during `in` expression typechecking and compilation.
+So how does Linguine know what operations it can use when transforming data using an `in` expression?  When writing code, it is possible to label data such as matrices (linear operators) and functions as being _canonical_ transformations, allowing Linguine to store these operations for invocation during `in` expression typechecking and compilation.
 
-For a matrix to be canonical, it must transform between two _coordinate systems_, which are linear spaces backed by literal basis vectors.  Coordinate systems in a shader program can be identified as concrete spaces (as opposed to abstract types) that are _closed_ under addition and scalar multiplication -- that is, when you add two vectors of a coordinate system together, you get a vector in that coordinate system.  These coordinate systems are usually what you might expect in a shader program: model space, world space, camera space, etc...
-
-A tag can be labelled as a coordinate space using the keyword `coord`.  Once two tags are labelled as coordinate spaces, matrix operations between them are inferred to be canonical; however, only one such matrix can exist without causing a compiler error.  _Note: this is due to the fact that coordinate spaces are defined by unique basis vectors -- having more than one matrix transformation between two uniquely defined coordinate systems implies that these basis vectors were not unique, which violates the conditions of being a coordinate system and results in a contradiction_.  Altogether, this means we can write the following code:
+For a function to be canonical, it must transform between two schemes or frames.  For example, we might define a transformation `homify` between cartesian and homogeneous coordinates or 
 
 ```
 tag coord model is vec3;
