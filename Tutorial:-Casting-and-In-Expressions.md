@@ -4,65 +4,76 @@ While Linguine introduces geometry types to help manage schemes and reference fr
 
 Casting operations simply take a variable of type `a` and make that data be type `b`.  In C/C++, one might write `a x = …; b y = (b) x;` and in JavaScript one might write `a x = …; b y = <b> x;`.  In Linguine, the above code would be written as `a x = …; b y = x as! b;`. As with other languages, using an `as!` expression to cast is a **bad** idea and should be avoided whenever possible (hence the exclamation mark)!  
 
-Linguine's `in` expressions, on the other hand, actually send the data in a given variable to the correct scheme and/or reference frame, and function the same as applying the operations yourself.  This means that `in` expressions are actually **safe** to use in regular code, and are immensely helpful when managing frames and transformations.
-
 ## In Expressions
 
-So how does Linguine know what operations it can use when transforming data using an `in` expression?  When writing code, it is possible to label data such as matrices (linear operators) and functions as being _canonical_ transformations, allowing Linguine to store these operations for invocation during `in` expression typechecking and compilation.
+Linguine's `in` expressions, on the other hand, actually send the data in a given variable to the correct scheme and/or reference frame, and function the same as applying the operations yourself.  This means that `in` expressions are actually **safe** to use in regular code, and are immensely helpful when managing frames and transformations.
 
-For a function to be canonical, it must transform between two schemes or frames.  For example, we might define a transformation `homify` between cartesian and homogeneous coordinates or 
+Since `in` expressions must preserve the geometric object, we simplify the syntax to require that the user only writes the target frame and/or the target scheme.  For example, we might send a position `pos` to the world frame with `pos in world` or to homogeneous coordinates with `pos in hom`.  
+
+So how does Linguine know what operations it can use when transforming data using an `in` expression?  When writing code, it is possible to label functions and data such as matrices (linear operators) as being _canonical_ transformations, allowing Linguine to store these operations for invocation during `in` expression typechecking and compilation.
+
+With `canon` functions we can, for example, write and use the `homify` function to manage transformations to homogeneous coordinates for vectors in the model reference frame:
 
 ```
-tag coord model is vec3;
-tag coord world is vec3;
+type vec3 is float[3];
+type vec4 is float[4];
+... // Standard declarations of cartesian and homogeneous coordinates
+declare vec4 vec4(float[3] v, float f); // GLSL-style vector extension
 
-void main(model aPosition, model->world uView) {
-  // Since model and world are coordinate systems, uView is identified as a canonical transformation
+frame model has dimension 3;
 
-  world worldPosition = aPosition in world; // = uView * aPosition
+canon hom<model>.vector homify(cart3<model>.vector v) {
+  // Note here the use of 'as!' expressions to tell the compiler these casts are known to be safe
+  return vec4(v as! vec3, 1.) as! hom<model>.vector;
+}
+
+void main(cart3<model>.vector aPosition) {
+  auto posHom = aPosition in hom; // = homify(aPosition)
 }
 ```
 
-To transform between some spaces, however, we may need to use non-linear functions.  Such non-linear functions can be written and declared to be canonical using the `canon` keyword.  Functions annotated with the `canon` keyword must follow the following rules:
+A notable feature is that canonical functions can be declared across generic functions and parameterized types.  For example, we can nicely extend `homify` to work across any reference frame:
 
-* Must take exactly 1 argument
+```
+... // Declarations as above 
+with frame(3) T:
+canon hom<T>.vector homify(cart3<T>.vector v) {
+  return vec4(v as! vec3, 1.) as! hom<T>.vector;
+}
+
+void main(cart3<model>.vector aPosition) {
+  auto posHom = aPosition in hom; // = homify<model>(aPosition)
+}
+```
+
+Functions annotated with the `canon` keyword must follow the following rules:
+
+* Must take exactly 1 non-canonical argument
 * Return type and single argument must be bounded by the generic `vec` type
 * A generic return type must be dependent on a generic argument type
 
-With `canon` functions we can now write and use the `homify` function to manage transformations to homogeneous coordinates:
+So what might a canonical argument look like?  Sometimes it is necessary to include another variable in an operation, such as including a matrix when transforming between frames using matrix multiplication.  To capture this behavior, arguments to a function can be given the `canon` keyword, which simply means that the given argument _may_ be canonical, and selected by inferred operations during `in` expression translation.  Valid variables are labelled with `canon`.  For example, we can define matrix multiplication to transform between the model and world frames for points:
 
 ```
-tag model is vec3;
-tag modelHom is vec4;
+... // Standard definitions
 
-declare vec4 vec4(vec3 v, float f); // GLSL-style vector extension
-
-// Using canon, this function is saved as the canonical transformation from model to modelHom
-canon modelHom homify(model v) {
-  // Note here the use of 'as' expressions to tell the compiler these casts are known to be safe
-  return vec4(v as vec3, 1.) as modelHom;
+with frame(3) r:
+scheme cart3 : geometry {
+ type point is float[3];
+ with frame(3) r2:
+ type transformation is float[3][3];
+ ...
+ with frame(3) r2:
+ canon this<r2>.point *(canon this<r2>.transformation m, point p) {
+  return (m as! mat3 * p as! vec3) as! this<r2>.point;
+ }
 }
 
-void main(model aPosition) {
-  modelHom posHom = aPosition in modelHom; // = homify(aPosition)
-}
-```
+frame model has dimension 3;
+frame world has dimension 3;
 
-A notable addition is that canonical functions can be declared across generic functions and parameterized types.  This feature, coupled with clever parameterized type declarations, allow us to nicely mix the above two examples:
-
-```
-tag coord model is vec3;
-tag coord world is vec3;
-tag coord hom<`t : vec3> is vec4;
-
-declare vec4 vec4(vec3 v, float f); // GLSL-style vector extension
-
-// Note that homify and hom_reduce are stored for ALL `t : vec3
-canon hom<`t> homify<`t : vec3>(`t v) { return vec4(v as vec3, 1.) as hom<`t>; }
-canon `t hom_reduce<`t : vec3>(hom<`t> v) { return vec3(v as vec4) as `t; }
-
-void main(model aPosition, hom<model>->hom<world> uView) {
-  world worldPosition = aPosition in world; // = hom_reduce<world>(uView * homify<model>(aPosition))
+void main(cart3<model>.position aPosition, canon cart3<model>.transformation<world> uView) {
+  auto worldPosition = aPosition in world; // = uView * aPosition
 }
 ```
 
