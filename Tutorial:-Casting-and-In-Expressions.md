@@ -46,11 +46,7 @@ void main(cart3<model>.vector aPosition) {
 }
 ```
 
-Functions annotated with the `canon` keyword must follow the following rules:
-
-* Must take exactly 1 non-canonical argument
-* Return type and single argument must be bounded by the generic `vec` type
-* A generic return type must be dependent on a generic argument type
+Canonical functions are transformations between arguments to a single space; however, these transformations must occasionally be augmented with additional information that can't be provided through type parameterization and a static function definition.  To provide this information, we allow the introduction of canonical arguments, values labelled as canonical which can be used both as canonical transformation helpers **and** as regular variables.
 
 So what might a canonical argument look like?  Sometimes it is necessary to include another variable in an operation, such as including a matrix when transforming between frames using matrix multiplication.  To capture this behavior, arguments to a function can be given the `canon` keyword, which simply means that the given argument _may_ be canonical, and selected by inferred operations during `in` expression translation.  Valid variables are labelled with `canon`.  For example, we can define matrix multiplication to transform between the model and world frames for points:
 
@@ -81,33 +77,28 @@ void main(cart3<model>.position aPosition, canon cart3<model>.transformation<wor
 
 Sometimes using `in` and `as` expressions simply isn't possible or produces unexpected behavior.  In this section, we explore errors that can arise using these expressions and some rules about how `in` expressions decide behavior.
 
-Since vector dimensions are well-defined in Linguine, a user cannot use `as` expressions to cast between these types.  Specifically, `as` expressions only allow casting between vector types with the same dimension, transformation types with the same underlying matrix dimensions, and between floats/ints.  Any other cast using `as` will result in an error.
-
-Since `in` expressions can change the dimension of a vector as a result of a function call, `in` expressions are not constrained by the same requirements as `as` expressions.  The following requirements are enforced by the typechecker when writing the expression `x in b` for variable `x` of type `a` and type `b`:
-
-* `x` must be a vector of some dimension (`x < vec`)
-* There must be a canonical, unambiguous path from `a` to `b`
-
-What is meant by an unambiguous path (or rather, what could be an ambiguous path)?  As an example, consider the following code:
-
+Unlike casts in other languages, `as!` expressions must cast to another type with the same underlying basic type.  For example, `int x; x as! float` will **fail**, but the following code will typecheck:
 ```
-tag model is vec3;
-tag world is vec3;
-
-canon world toWorld<`t : vec3>(`t v) { … } 
-canon world modelToWorld<`t : model>(`t v) { … }
-
-void main(model aPosition) {
-  world fail = aPosition in world; // Error!
-}
+type scalar is float;
+type meter is float;
+scalar x = 1.;
+meter y = x as! meter;
 ```
 
-In this code, it is equally reasonable to replace `aPosition in world` with either `toWorld<model>(aPosition)` or `modelToWorld<model>(aPosition)`, thus this code would produce an error.  Some cases with multiple choices, however, are easier to decide.  In our earlier example, for instance, it is technically possible to reach world using `homify` and `reduce_hom` over and over; using code such as `hom_reduce(homify(hom_reduce(homify(…)))`.  Clearly, extra steps like this are redundant; as such, Linguine attempts to resolve ambiguity with `in` expression paths by first taking the shortest route.  Additionally, for a given function step, the following tie breakers resolve **which** matrix or function to use (listed in order of priority):
+Since `in` expressions have geometric meaning, they are much more restrictive.  The following requirements are enforced by the typechecker when writing the expression `x in b` for variable `x` of type `a` and type `b`:
 
-* Matrices are selected over functions
-* Functions which minimize the number of generic parameters
-* Functions which minimize the number of upcasts from the current type (the tightest bounding function)
+* `a` must be a geometry type (of the form `scheme<frame>.object`)
+* `b` must denote a scheme and/or a frame (among the forms `scheme`, `frame`, or `scheme<frame>`)
+* There must be at least one valid canonical path from `a` to `b`
 
-If all of these tie breakers are equal between two given choices for a single step, the typechecker will fail, indicating that an ambiguous route was discovered.
+What is meant by a valid canonical path?  This definition is captured by the requirements for canonical functions (functions labelled with the keyword `canon`):
 
-Finally, it is the responsibility of the user to ensure that each resolvable (unambiguously chosen) _path_ that could be taken by `in` expressions is mathematically equivalent.  With coordinate systems, for instance, it should be taken as an unenforceable invariant that canonical matrix transformations are composable to the direct matrix transformation.  _Note: this constraint is not always easy to understand and can lead to some unexpected behavior.  In essence, this policy is still an area of active exploration, and I would appreciate an insight on how to better handle potentially ambiguous cases in a flexible way that is intuitive to a user_
+* Must take exactly 1 non-canonical argument
+* The non-canonical argument and return type must be geometry types
+* A generic return type must be dependent on a generic argument type
+* The reference frames of the non-canonical argument and return type must have the same dimension
+* (Unchecked) must maintain global path independence
+
+These requirements are structured to allow Gator to safely generate transformations between frames and schemes while attempting to prevent some potentially abusive behaviors with `in` expressions.  The three notably unusual requirements are the need for exactly 1 non-canonical argument, maintaining frame dimension, and global path independence.  The need for 1 non-canonical argument captures the intuition that a canonical function is a transformation of one value from one geometric interpretation (geometry type) to another.  Maintaining frame dimension is a requirement that avoids pathological violations of path independence, since changes in dimension generally lose or assume information.
+
+Path independence is somewhat out of scope of this tutorial, but the basic principle is that each transformation must agree with all other transformations such that any path between two points is identical.  This is categorically the same as saying our graph must always form a commutative diagram.  For more information, read the Gator paper; I may also write a follow-up post exploring this idea in more detail.  For all practical purposes, ensuring that your transformations are consistent with the basis vector dimensions used (for example), this property should hold.  Finally, note that Gator does not check that path independence holds; doing so is an area of current research.
