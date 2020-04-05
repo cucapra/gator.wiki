@@ -1,6 +1,6 @@
 ## Introduction
 
-Proper function declarations are a core component of Linguine.  Outside of core arithmetic operations (`+,-,*,/,.*`) and a few accessor functions (`v[1], u.x, ...), every operation done in Linguine is through a function call.  In this tutorial, we will explore how to declare external functions correctly, how generic functions work, and how to use functions with proper typechecking and inference.  A simple outcome of this setup for GLSL can be seen in the first few lines of examples/auto_phong/fragment.lgl (and will later likely be compiled into a standard importable file).
+Proper function declarations are a core component of Gator.  Outside of a few specialized functions `(v[1], u.x, ...)` every operation done in Linguine is through a function call.  In this tutorial, we will explore the requirements to declare external functions correctly, how generic functions work, and how to use functions with proper typechecking and inference.  A simple outcome of this setup for GLSL can be seen in the first few lines of examples/auto_phong/fragment.lgl (and will later likely be compiled into a standard importable file).
 
 ## Constructing the dot product and normalize functions
 
