@@ -1,1 +1,1 @@
-Welcome to the lingl wiki!
+Welcome to the Gator wiki!  For a brief overview of the language and current projects, take a look at the pages here.  Tutorials are ordered roughly 1-4, and should likely be read in that order.  Let us know if you have any questions (Dietrich (Checkmate50) is the main contact at https://www.cs.cornell.edu/~dgeisler/).
