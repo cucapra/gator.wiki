@@ -43,7 +43,7 @@ We need to update our support for compiling Gator code to JavaScript.  This was 
 
 Gator has exactly no formal documentation, which should be fixed.
 
-4. `****` `in` Expression Optimization (active)
+4. `****` `in` Expression Optimization (inactive)
 
 We currently make no effort to optimize `in` expressions, either with redundant code elimination or by lifting operations.  There are some simple hacks here, but there seems to be a more interesting problem in how these optimizations can and should be done.  Graphics in particular provides an interesting domain problem with pipelines and limited memory.
 
