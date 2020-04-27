@@ -68,3 +68,7 @@ A project in-development to help reason about whether or not data is updated pro
 4. `****` Pipeline Language Design (active)
 
 How can we design a language (maybe Gator?) to reason properly about types and values through a pipeline?  There have been a few attempts (e.g. [Braid](https://capra.cs.cornell.edu/braid/) and sorta [Spire](http://graphics.cs.cmu.edu/projects/spire/)), but I'm not satisfied with using these for graphics programming for various reasons.
+
+5. `****` Formalizing Geometry Correctness in Linear Algebra (inactive)
+
+It would be cool to formalize geometry correctness in the context of linear algebra, which is one of the informal promises of Gator.  This would probably entail coming up with a formal semantics for geometry as defined by Gator (i.e. coordinate schemes and reference frames as applied to geometry objects), and what it means for an operation to be geometrically undefined.  Notable problems here include figuring out how reference frame dimensions interact with transformations and how geometry objects can have an intuitive notion of correctness.
